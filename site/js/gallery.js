@@ -2733,7 +2733,7 @@
             images: ["TachibanaHinano_p.webp"],
             external: {
                 type: "x",
-                url: "https://x.com/KoTo_0_uRaRa/status/1838526290036457898?s=20"
+                url: "https://x.com/Yumikaka_WM/status/1838526290036457898?s=20"
             },
             sourcePopularity: 14000,
             initialPopularity: 10
@@ -2758,7 +2758,7 @@
             images: ["MayuzumiX_p.webp"],
             external: {
                 type: "x",
-                url: "https://x.com/KoTo_0_uRaRa/status/1839681404935852047?s=20"
+                url: "https://x.com/Yumikaka_WM/status/1839681404935852047?s=20"
             },
             sourcePopularity: 7000,
             initialPopularity: 9
@@ -3293,7 +3293,7 @@
             background: "yamabuki-bg.webp",
             character: "yamabuki.webp",
             date: "2026/05",
-            xUrl: "https://x.com/KoTo_0_uRaRa/status/2051617907017433459?s=20",
+            xUrl: "https://x.com/Yumikaka_WM/status/2051617907017433459?s=20",
             example: "例：メイクに命かけてそう、など",
         },
         {
@@ -3314,7 +3314,7 @@
             background: "wakakusa-bg.webp",
             character: "wakakusa.webp",
             date: "2026/06",
-            xUrl: "https://x.com/KoTo_0_uRaRa/status/2067200582922731941?s=20",
+            xUrl: "https://x.com/Yumikaka_WM/status/2067200582922731941?s=20",
             example: "例：さらっとエグい要求をしてきそう、など",
         },
         {
@@ -3335,7 +3335,7 @@
             background: "kamenozoki-bg.webp",
             character: "kamenozoki.webp",
             date: "2026/07",
-            xUrl: "https://x.com/KoTo_0_uRaRa/status/2074803177585508545?s=20",
+            xUrl: "https://x.com/Yumikaka_WM/status/2074803177585508545?s=20",
             example: "例：どんなに暑くても涼しい顔してそう、など",
         },
         {
@@ -3356,7 +3356,7 @@
             background: "nadeshiko-bg.webp",
             character: "nadeshiko.webp",
             date: "2026/08",
-            xUrl: "https://x.com/KoTo_0_uRaRa/status/2090023470050824508?s=20",
+            xUrl: "https://x.com/Yumikaka_WM/status/2090023470050824508?s=20",
             example: "例：口は悪いけど許されてそう、など",
         },
         {
@@ -3428,13 +3428,23 @@
             type: "illustration",
             seriesId: IRO_KASANE_SERIES_ID,
             slug: "utsubushi",
-            publication: { state: "partial", publishAt: null, unpublishAt: null },
-            sections: { preview: true, detail: false, diary: false, comments: false },
+            publication: { state: "public", publishAt: null, unpublishAt: null },
+            sections: { preview: true, detail: true, diary: true, comments: true },
+            detailPublishAt: "2026-12-09T19:30:00+09:00",
             sortOrder: 800,
-            diaryEntry: null,
+            diaryEntry: "utsubushi",
             title: "空五倍子",
             roman: "utsubushi",
-            uiColor: "#9D896C"
+            uiColor: "#9D896C",
+            barMain: "#9D896C",
+            barSub: ["#CB6062", "#695C55", "#E4D7CE", "#D4A163", "#7A6548", "#9FC1C3", "#7B9699"],
+            imageBase: "images/gallery/illustration/IroKasane",
+            background: "utsubushi-bg.webp",
+            shadow: "utsubushi-sh.webp",
+            character: "utsubushi.webp",
+            date: "2026/12",
+            xUrl: "",
+            example: "例：心頭滅却してそう、など",
         }
     ];
 
@@ -3463,6 +3473,10 @@
         return publicationHasState(work, PUBLICATION_DETAIL_STATES)
             && work.sections?.detail === true
             && illustrationDetailIsWithinWindow(work);
+    }
+
+    function iroWorkHasShadow(work) {
+        return Boolean(work?.shadow);
     }
 
     let IRO_PREVIEW_WORKS = [];
@@ -3919,12 +3933,24 @@
     }
 
     function iroSetImageSources(work) {
+        const shadowSrc = iroWorkHasShadow(work) ? iroWorkPath(work, work.shadow) : "";
         refs.iroFluidBackground.src = iroWorkPath(work, work.background);
         refs.iroFluidBackground.alt = `${work.title} 背景`;
+
+        refs.iroFluidShadow.hidden = !shadowSrc;
+        if (shadowSrc) {
+            refs.iroFluidShadow.src = shadowSrc;
+            refs.iroFluidShadow.alt = `色かさね - ${work.title} 影`;
+        } else {
+            refs.iroFluidShadow.removeAttribute("src");
+            refs.iroFluidShadow.alt = "";
+        }
+
         refs.iroFluidCharacter.src = iroWorkPath(work, work.character);
         refs.iroFluidCharacter.alt = `色かさね - ${work.title}`;
-        Promise.allSettled([
+        return Promise.allSettled([
             decodeImage(refs.iroFluidBackground),
+            shadowSrc ? decodeImage(refs.iroFluidShadow) : Promise.resolve(),
             decodeImage(refs.iroFluidCharacter)
         ]).then(() => {
             iroSyncZoomMetrics();
@@ -3932,7 +3958,7 @@
     }
 
     function iroMoveImagesTo(container) {
-        container.append(refs.iroFluidBackground, refs.iroFluidCharacter);
+        container.append(refs.iroFluidBackground, refs.iroFluidShadow, refs.iroFluidCharacter);
     }
 
     function iroApplyWorkData(work, { resetComment = true } = {}) {
@@ -3971,6 +3997,8 @@
         iroSetImageSources(work);
         iroMoveImagesTo(refs.iroImageHost);
         refs.iroImageHost.classList.add("is-background-visible", "is-character-visible");
+        refs.iroImageHost.classList.toggle("is-shadow-visible", iroWorkHasShadow(work));
+        refs.iroFluid.classList.toggle("is-shadow-visible", iroWorkHasShadow(work));
         refs.iroFluid.hidden = true;
         if (!preservePalette) iroRenderPalette(work);
         iroApplyWorkData(work, { resetComment });
@@ -3992,10 +4020,13 @@
         refs.illustration.classList.remove("is-selecting", "is-revealing", "is-work-open", "is-palette-visible", "is-zoomed-out");
         refs.iroIntro.style.removeProperty("opacity");
         refs.iroFluid.hidden = true;
-        refs.iroFluid.classList.remove("is-background-visible", "is-character-visible");
+        refs.iroFluid.classList.remove("is-background-visible", "is-shadow-visible", "is-character-visible");
+        refs.iroImageHost.classList.remove("is-shadow-visible");
         refs.iroFluid.removeAttribute("style");
         iroMoveImagesTo(refs.iroFluid);
         refs.iroFluidBackground.removeAttribute("src");
+        refs.iroFluidShadow.removeAttribute("src");
+        refs.iroFluidShadow.hidden = true;
         refs.iroFluidCharacter.removeAttribute("src");
         refs.iroTitleJa.classList.remove("is-hidden");
         refs.iroIntroRoman.textContent = "Iro Kasane";
@@ -4197,9 +4228,9 @@
 
         const diameter = ball.radius * 2;
         iroMoveImagesTo(refs.iroFluid);
-        iroSetImageSources(work);
+        const imageReady = iroSetImageSources(work);
         refs.iroFluid.hidden = false;
-        refs.iroFluid.classList.remove("is-background-visible", "is-character-visible");
+        refs.iroFluid.classList.remove("is-background-visible", "is-shadow-visible", "is-character-visible");
         refs.iroFluid.style.backgroundColor = work.uiColor;
 
         const circle = {
@@ -4288,6 +4319,8 @@
         refs.iroFluid.classList.add("is-background-visible");
         iroSetTheme(work);
         await wait(820);
+        if (iroWorkHasShadow(work)) await imageReady;
+        refs.iroFluid.classList.toggle("is-shadow-visible", iroWorkHasShadow(work));
         refs.iroFluid.classList.add("is-character-visible");
         await expand;
         await wait(620);
@@ -4297,10 +4330,11 @@
         refs.iroWork.hidden = false;
         iroMoveImagesTo(refs.iroImageHost);
         refs.iroImageHost.classList.add("is-background-visible", "is-character-visible");
+        refs.iroImageHost.classList.toggle("is-shadow-visible", iroWorkHasShadow(work));
         iroSyncZoomMetrics();
         requestAnimationFrame(iroSyncDesktopArrows);
         refs.iroFluid.hidden = true;
-        refs.iroFluid.classList.remove("is-background-visible", "is-character-visible");
+        refs.iroFluid.classList.remove("is-background-visible", "is-shadow-visible", "is-character-visible");
         iroState.mode = "work";
         iroStopCanvas();
         iroUpdateUrl(work.slug, true);
@@ -4715,8 +4749,17 @@
         const host = refs.iroImageHost;
         const oldBackground = refs.iroFluidBackground;
         const oldCharacter = refs.iroFluidCharacter;
+        const oldShadow = refs.iroFluidShadow;
+        const hadOldShadow = Boolean(oldShadow.getAttribute("src"));
+        const nextShadowSrc = iroWorkPath(work, work.shadow);
         const nextBackground = oldBackground.cloneNode(false);
         const nextCharacter = oldCharacter.cloneNode(false);
+        const nextShadow = oldShadow.cloneNode(false);
+        nextShadow.removeAttribute("data-iro-transition-shadow");
+        nextShadow.hidden = !nextShadowSrc;
+        if (nextShadowSrc) nextShadow.src = nextShadowSrc;
+        else nextShadow.removeAttribute("src");
+        nextShadow.alt = "";
         const travel = Math.max(48, host.getBoundingClientRect().width * 0.18);
         const signedTravel = direction > 0 ? -travel : travel;
         const entryTravel = direction > 0 ? travel : -travel;
@@ -4728,7 +4771,7 @@
         nextBackground.alt = `${work.title} 背景`;
         nextCharacter.alt = `色かさね - ${work.title}`;
 
-        [oldBackground, oldCharacter, nextBackground, nextCharacter].forEach(iroCancelAnimations);
+        [oldBackground, oldShadow, oldCharacter, nextBackground, nextShadow, nextCharacter].forEach(iroCancelAnimations);
         host.classList.add("is-switching");
 
         Object.assign(oldBackground.style, { opacity: "1" });
@@ -4741,25 +4784,31 @@
                 : "translateX(-50%)"
         });
 
-        host.append(nextBackground, nextCharacter);
+        const oldForeground = hadOldShadow ? [oldShadow, oldCharacter] : [oldCharacter];
+        const nextForeground = nextShadowSrc ? [nextShadow, nextCharacter] : [nextCharacter];
+        Object.assign(oldShadow.style, { opacity: hadOldShadow ? "1" : "0", transform: "translateX(-50%)" });
+        Object.assign(nextShadow.style, { opacity: "0", transform: nextCharacter.style.transform });
+        host.append(nextBackground, nextShadow, nextCharacter);
 
         try {
-            await Promise.allSettled([decodeImage(nextBackground), decodeImage(nextCharacter)]);
+            await Promise.allSettled([decodeImage(nextBackground), ...nextForeground.map(decodeImage)]);
             await nextPaint();
 
             if (slideCharacter) {
-                const characterExit = oldCharacter.animate([
+                const characterExit = oldForeground.map((layer) => layer.animate([
                     { opacity: 1, transform: "translateX(-50%)" },
                     { opacity: 0, transform: `translateX(calc(-50% + ${signedTravel}px))` }
                 ], {
                     duration: 300,
                     easing: "cubic-bezier(.3,.02,.36,1)",
                     fill: "forwards"
+                }));
+                await Promise.all(characterExit.map((animation) => animation.finished.catch(() => undefined)));
+                oldForeground.forEach((layer) => {
+                    layer.style.opacity = "0";
+                    layer.style.transform = `translateX(calc(-50% + ${signedTravel}px))`;
                 });
-                await characterExit.finished.catch(() => undefined);
-                oldCharacter.style.opacity = "0";
-                oldCharacter.style.transform = `translateX(calc(-50% + ${signedTravel}px))`;
-                characterExit.cancel();
+                characterExit.forEach((animation) => animation.cancel());
 
                 await wait(50);
                 onBackgroundStart?.();
@@ -4782,18 +4831,20 @@
                 nextBackgroundFade.cancel();
 
                 await wait(80);
-                const characterEnter = nextCharacter.animate([
+                const characterEnter = nextForeground.map((layer) => layer.animate([
                     { opacity: 0, transform: `translateX(calc(-50% + ${entryTravel}px))` },
                     { opacity: 1, transform: "translateX(-50%)" }
                 ], {
                     duration: 480,
                     easing: "cubic-bezier(.18,.72,.2,1)",
                     fill: "forwards"
+                }));
+                await Promise.all(characterEnter.map((animation) => animation.finished.catch(() => undefined)));
+                nextForeground.forEach((layer) => {
+                    layer.style.opacity = "1";
+                    layer.style.transform = "translateX(-50%)";
                 });
-                await characterEnter.finished.catch(() => undefined);
-                nextCharacter.style.opacity = "1";
-                nextCharacter.style.transform = "translateX(-50%)";
-                characterEnter.cancel();
+                characterEnter.forEach((animation) => animation.cancel());
             } else {
                 /*
                  * 全体表示（zoomOut）中はstageの左右端まで見えているため、
@@ -4810,28 +4861,32 @@
                         [{ opacity: 0 }, { opacity: 1 }],
                         { duration: 320, easing: "ease", fill: "forwards" }
                     ),
-                    oldCharacter.animate(
+                    ...oldForeground.map((layer) => layer.animate(
                         [
                             { opacity: 1, transform: "translateX(-50%)" },
                             { opacity: 0, transform: "translateX(-50%)" }
                         ],
                         { duration: 320, easing: "ease", fill: "forwards" }
-                    ),
-                    nextCharacter.animate(
+                    )),
+                    ...nextForeground.map((layer) => layer.animate(
                         [
                             { opacity: 0, transform: "translateX(-50%)" },
                             { opacity: 1, transform: "translateX(-50%)" }
                         ],
                         { duration: 320, easing: "ease", fill: "forwards" }
-                    )
+                    ))
                 ];
                 await Promise.all(animations.map((animation) => animation.finished.catch(() => undefined)));
                 oldBackground.style.opacity = "0";
                 nextBackground.style.opacity = "1";
-                oldCharacter.style.opacity = "0";
-                oldCharacter.style.transform = "translateX(-50%)";
-                nextCharacter.style.opacity = "1";
-                nextCharacter.style.transform = "translateX(-50%)";
+                oldForeground.forEach((layer) => {
+                    layer.style.opacity = "0";
+                    layer.style.transform = "translateX(-50%)";
+                });
+                nextForeground.forEach((layer) => {
+                    layer.style.opacity = "1";
+                    layer.style.transform = "translateX(-50%)";
+                });
                 animations.forEach((animation) => animation.cancel());
             }
 
@@ -4841,6 +4896,15 @@
              */
             oldBackground.src = nextBackground.src;
             oldBackground.alt = nextBackground.alt;
+            oldShadow.style.opacity = "0";
+            oldShadow.style.transform = "translateX(-50%)";
+            oldShadow.hidden = !nextShadowSrc;
+            if (nextShadowSrc) {
+                oldShadow.src = nextShadowSrc;
+                await decodeImage(oldShadow);
+            } else {
+                oldShadow.removeAttribute("src");
+            }
             oldCharacter.src = nextCharacter.src;
             oldCharacter.alt = nextCharacter.alt;
             oldBackground.style.opacity = "1";
@@ -4849,15 +4913,20 @@
 
             await nextPaint();
             nextBackground.remove();
+            nextShadow.remove();
             nextCharacter.remove();
+            oldShadow.style.removeProperty("opacity");
+            oldShadow.style.removeProperty("transform");
+            host.classList.toggle("is-shadow-visible", Boolean(nextShadowSrc));
             oldBackground.style.removeProperty("opacity");
             oldCharacter.style.removeProperty("opacity");
             oldCharacter.style.removeProperty("transform");
             host.classList.add("is-background-visible", "is-character-visible");
             iroSyncZoomMetrics();
         } finally {
-            [oldBackground, oldCharacter, nextBackground, nextCharacter].forEach(iroCancelAnimations);
+            [oldBackground, oldShadow, oldCharacter, nextBackground, nextShadow, nextCharacter].forEach(iroCancelAnimations);
             nextBackground.remove();
+            nextShadow.remove();
             nextCharacter.remove();
             host.classList.remove("is-switching");
         }
@@ -5986,6 +6055,7 @@ favの変更を反映できませんでした。`;
         refs.iroIntroRoman = refs.illustration.querySelector("[data-iro-intro-roman]");
         refs.iroFluid = refs.illustration.querySelector("[data-iro-fluid]");
         refs.iroFluidBackground = refs.illustration.querySelector("[data-iro-transition-background]");
+        refs.iroFluidShadow = refs.illustration.querySelector("[data-iro-transition-shadow]");
         refs.iroFluidCharacter = refs.illustration.querySelector("[data-iro-transition-character]");
         refs.iroKanjiClip = refs.illustration.querySelector("[data-iro-kanji-clip]");
         refs.iroRevealKanji = refs.illustration.querySelector("[data-iro-reveal-kanji]");
