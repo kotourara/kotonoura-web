@@ -4789,6 +4789,7 @@
         Object.assign(oldShadow.style, { opacity: hadOldShadow ? "1" : "0", transform: "translateX(-50%)" });
         Object.assign(nextShadow.style, { opacity: "0", transform: nextCharacter.style.transform });
         host.append(nextBackground, nextShadow, nextCharacter);
+        let committed = false;
 
         try {
             await Promise.allSettled([decodeImage(nextBackground), ...nextForeground.map(decodeImage)]);
@@ -4891,43 +4892,42 @@
             }
 
             /*
-             * persistent要素へ次作品のsrcを移す間も、同じ画像のcloneを表示し続ける。
-             * 先に最終値をinlineへ固定するため、animation.cancel()後に旧状態へ戻らない。
+             * 表示済みの次作品レイヤーをそのまま常設化する。
+             * srcの再代入・再decodeや複製の先行削除による表示欠落を避ける。
              */
-            oldBackground.src = nextBackground.src;
-            oldBackground.alt = nextBackground.alt;
-            oldShadow.style.opacity = "0";
-            oldShadow.style.transform = "translateX(-50%)";
-            oldShadow.hidden = !nextShadowSrc;
-            if (nextShadowSrc) {
-                oldShadow.src = nextShadowSrc;
-                await decodeImage(oldShadow);
-            } else {
-                oldShadow.removeAttribute("src");
-            }
-            oldCharacter.src = nextCharacter.src;
-            oldCharacter.alt = nextCharacter.alt;
-            oldBackground.style.opacity = "1";
-            oldCharacter.style.opacity = "1";
-            oldCharacter.style.transform = "translateX(-50%)";
+            oldBackground.remove();
+            oldShadow.remove();
+            oldCharacter.remove();
 
-            await nextPaint();
-            nextBackground.remove();
-            nextShadow.remove();
-            nextCharacter.remove();
-            oldShadow.style.removeProperty("opacity");
-            oldShadow.style.removeProperty("transform");
-            host.classList.toggle("is-shadow-visible", Boolean(nextShadowSrc));
-            oldBackground.style.removeProperty("opacity");
-            oldCharacter.style.removeProperty("opacity");
-            oldCharacter.style.removeProperty("transform");
+            nextBackground.setAttribute("data-iro-transition-background", "");
+            nextShadow.setAttribute("data-iro-transition-shadow", "");
+            nextCharacter.setAttribute("data-iro-transition-character", "");
+
+            refs.iroFluidBackground = nextBackground;
+            refs.iroFluidShadow = nextShadow;
+            refs.iroFluidCharacter = nextCharacter;
+            committed = true;
+
             host.classList.add("is-background-visible", "is-character-visible");
+            host.classList.toggle("is-shadow-visible", Boolean(nextShadowSrc));
+            refs.iroFluid.classList.toggle("is-shadow-visible", Boolean(nextShadowSrc));
+
+            [nextBackground, nextShadow, nextCharacter].forEach((layer) => {
+                layer.style.removeProperty("opacity");
+                layer.style.removeProperty("transform");
+            });
             iroSyncZoomMetrics();
         } finally {
             [oldBackground, oldShadow, oldCharacter, nextBackground, nextShadow, nextCharacter].forEach(iroCancelAnimations);
-            nextBackground.remove();
-            nextShadow.remove();
-            nextCharacter.remove();
+            if (!committed) {
+                nextBackground.remove();
+                nextShadow.remove();
+                nextCharacter.remove();
+                [oldBackground, oldShadow, oldCharacter].forEach((layer) => {
+                    layer.style.removeProperty("opacity");
+                    layer.style.removeProperty("transform");
+                });
+            }
             host.classList.remove("is-switching");
         }
     }
