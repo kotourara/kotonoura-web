@@ -996,6 +996,39 @@ AIか全知全能の神様くらいですもんね
 
 そんなほろ苦い孤独が私は好きです
 ひとりは楽ですから。ぼっち万歳！！`
+        },
+        {
+            id: "utsubushi",
+            slug: "utsubushi",
+            contentType: "diary",
+            published: true,
+            secret: false,
+            title: "空五倍子",
+            date: "2026-12-09",
+            publishAt: "2026-12-09T19:30:00+09:00",
+            author: "urara",
+            initialPopularity: 6.75,
+            related: [
+                {
+                    type: "gallery",
+                    label: "色かさね「空五倍子」を見る",
+                    href: "gallery.html?category=illustration&work=utsubushi"
+                }
+            ],
+            body: `思考が行先を無くしたり
+宛先を亡くしたりすると
+「心が空っぽになる」といいます
+
+何倍にも膨れ上がる哀惜が
+身体を乗っ取ったかのように重く
+そのまま我を忘れてしまいそう
+
+だから、心に穴が空いて
+その感情を流し出すのでしょうか
+
+濁った後味を残す虚無感は
+心の不具合を修復するために必要な
+プログラムなのかもしれませんね`
         }
     ]);
 

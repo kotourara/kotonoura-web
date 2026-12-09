@@ -2733,7 +2733,7 @@
             images: ["TachibanaHinano_p.webp"],
             external: {
                 type: "x",
-                url: "https://x.com/Yumikaka_WM/status/1838526290036457898?s=20"
+                url: "https://x.com/KoTo_0_uRaRa/status/1838526290036457898?s=20"
             },
             sourcePopularity: 14000,
             initialPopularity: 10
@@ -2758,7 +2758,7 @@
             images: ["MayuzumiX_p.webp"],
             external: {
                 type: "x",
-                url: "https://x.com/Yumikaka_WM/status/1839681404935852047?s=20"
+                url: "https://x.com/KoTo_0_uRaRa/status/1839681404935852047?s=20"
             },
             sourcePopularity: 7000,
             initialPopularity: 9
@@ -3293,7 +3293,7 @@
             background: "yamabuki-bg.webp",
             character: "yamabuki.webp",
             date: "2026/05",
-            xUrl: "https://x.com/Yumikaka_WM/status/2051617907017433459?s=20",
+            xUrl: "https://x.com/KoTo_0_uRaRa/status/2051617907017433459?s=20",
             example: "例：メイクに命かけてそう、など",
         },
         {
@@ -3314,7 +3314,7 @@
             background: "wakakusa-bg.webp",
             character: "wakakusa.webp",
             date: "2026/06",
-            xUrl: "https://x.com/Yumikaka_WM/status/2067200582922731941?s=20",
+            xUrl: "https://x.com/KoTo_0_uRaRa/status/2067200582922731941?s=20",
             example: "例：さらっとエグい要求をしてきそう、など",
         },
         {
@@ -3335,7 +3335,7 @@
             background: "kamenozoki-bg.webp",
             character: "kamenozoki.webp",
             date: "2026/07",
-            xUrl: "https://x.com/Yumikaka_WM/status/2074803177585508545?s=20",
+            xUrl: "https://x.com/KoTo_0_uRaRa/status/2074803177585508545?s=20",
             example: "例：どんなに暑くても涼しい顔してそう、など",
         },
         {
@@ -3356,7 +3356,7 @@
             background: "nadeshiko-bg.webp",
             character: "nadeshiko.webp",
             date: "2026/08",
-            xUrl: "https://x.com/Yumikaka_WM/status/2090023470050824508?s=20",
+            xUrl: "https://x.com/KoTo_0_uRaRa/status/2090023470050824508?s=20",
             example: "例：口は悪いけど許されてそう、など",
         },
         {

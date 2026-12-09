@@ -150,7 +150,7 @@
             links: {
                 streaming: "https://linkco.re/hNcy8ygt",
                 youtube: "https://youtu.be/orI8_8tGvrw?si=BXUpcpk-mZxAU0KG",
-                x: "https://x.com/Yumikaka_WM/status/1980937175912120780?s=20"
+                x: "https://x.com/KoTo_0_uRaRa/status/1980937175912120780?s=20"
             }
         },
         {

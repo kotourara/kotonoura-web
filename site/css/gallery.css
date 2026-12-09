@@ -2437,8 +2437,20 @@ body.gallery-illustration-themed .illustration-gallery {
     object-position: center top;
 }
 
-.iro-image-layer--character {
+.iro-image-layer--shadow {
     z-index: 2;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+    transform: translateX(-50%);
+    mix-blend-mode: multiply;
+    transition: opacity 720ms ease, transform 720ms var(--gallery-ease);
+}
+
+.iro-image-layer--character {
+    z-index: 3;
     left: 50%;
     width: auto;
     height: 100%;
@@ -2450,6 +2462,11 @@ body.gallery-illustration-themed .illustration-gallery {
 
 .iro-intro__fluid.is-background-visible .iro-image-layer--background,
 .iro-work__image-host.is-background-visible > .iro-image-layer--background {
+    opacity: 1;
+}
+
+.iro-intro__fluid.is-shadow-visible .iro-image-layer--shadow,
+.iro-work__image-host.is-shadow-visible > .iro-image-layer--shadow {
     opacity: 1;
 }
 

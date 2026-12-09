@@ -178,6 +178,16 @@
 
         pageUpdates: [
             PAGE_UPDATE_TEMPLATES.illustration({
+                id: "news-20261209-gallery-illustration-utsubushi",
+                contentId: "illustration-utsubushi",
+                title: "空五倍子",
+                slug: "utsubushi",
+                publishAt: "2026-12-09T19:30:00+09:00",
+                order: 10,
+                approved: true,
+                status: "scheduled"
+            }),
+            PAGE_UPDATE_TEMPLATES.illustration({
                 id: "news-20261111-gallery-illustration-rindou",
                 contentId: "illustration-rindou",
                 title: "竜胆",
